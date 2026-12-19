@@ -1,71 +1,56 @@
-body {
-    margin: 1em;
-}
-.card {
-    margin-bottom: 1em;
-}
-.thumbnail {
-    margin-bottom: 2em;;
-}
-.list-group {
-    margin-bottom: 2em;
-}
-.disable-hover {
-    pointer-events: none;
-}
-.link-item {
-    list-style-type: none;
-    padding: 17px 15px;
-    display: block;
-    color: #4f89bb !important;
-    text-align: left;
-}
-.link-item:hover {
-    border: 1px solid #ddd;
-    background-color: #f5f5f5;
-}
-
-html.can-touch .link-item:hover{ /* disable hover effect when input is touch */
-    background-color: #fff;
-}
-
-html.can-touch .link-item:active{ /* disable hover effect when input is touch */
-    background-color: #f5f5f5;
-}
-
-.fa {
-    font-size: 16px;
-    margin-left: 5px;
-    margin-right: 10px;
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #1f1f1f;
-        color: white;
-    }
-
-    .card-header {
-        background-color: #2f2f2f;
-    }
-    .card-body {
-        background-color: #1f1f1f;
-    }
-    .jumbotron {
-        background-color: #2f2f2f;
-    }
-
-    .list-group-item {
-        background-color: #1f1f1f;
-        border-color:  #2f2f2f;;
-    }
-
-    html.can-touch .link-item:hover{ /* disable hover effect when input is touch */
-        background-color: #1f1f1f;
-    }
-    
-    html.can-touch .link-item:active{ /* disable hover effect when input is touch */
-        background-color: #1f1f1f;
-    }
-
+/* DumbAss repo - works on old UIWebView (no CSS variables, no flexbox) */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 24px;background:#efeff4;color:#1c1c1e;
+ font:16px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:#007aff;text-decoration:none}
+h1{margin:10px 0 2px;font-size:26px;font-weight:700}
+h2{margin:22px 16px 7px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6d6d72}
+p{margin:0 0 8px}
+.hero{padding:26px 16px 14px;text-align:center;
+ background:#fff;background:-webkit-linear-gradient(top,#f9fbff,#fff);background:linear-gradient(#f9fbff,#fff);
+ border-bottom:1px solid #d8d8de}
+.hero .icon{width:84px;height:84px;border-radius:19px;-webkit-box-shadow:0 2px 8px rgba(0,0,0,.22);box-shadow:0 2px 8px rgba(0,0,0,.22);background:#ddd}
+.hero .sub{color:#555;margin:2px auto 6px;max-width:520px}
+.hero .meta{color:#8e8e93;font-size:14px;margin:0}
+.hero .url{margin:12px 0 0;font:13px Menlo,Courier,monospace;color:#8e8e93;word-break:break-all}
+.btn{display:inline-block;margin:4px 3px;padding:9px 20px;border-radius:20px;background:#007aff;color:#fff;font-weight:600}
+.btn.alt{background:#e5e5ea;color:#007aff}
+.btn.small{padding:6px 14px;font-size:14px}
+.compat{margin:14px 16px 0;padding:10px 14px;border-radius:12px;background:#e9e9ee;color:#555;font-size:14px}
+.compat.ok{background:#dff5e3;color:#1c6b32}
+.compat.bad{background:#fde3e1;color:#a1281f}
+.group{margin:0 16px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e1e1e6}
+.row{display:block;padding:12px 15px;border-top:1px solid #ececf0;overflow:hidden}
+.group>.row:first-child{border-top:0}
+.row.text p:last-child{margin-bottom:0}
+.row.text ul{margin:6px 0 0;padding-left:20px}
+.row.kv span{float:left;color:#6d6d72}
+.row.kv b{float:right;font-weight:400;max-width:65%;text-align:right;word-break:break-all}
+.row.link{color:#007aff;word-break:break-all}
+.row i{color:#8e8e93}
+.tag{display:inline-block;padding:0 6px;border-radius:5px;background:#e9e9ee;color:#6d6d72;font-size:11px;vertical-align:1px}
+.tag.warn{background:#fff0d6;color:#9a5b00}
+.shots{margin:0 16px;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shots img{height:300px;margin-right:8px;border-radius:10px;border:1px solid #ddd}
+.search{display:block;width:auto;margin:16px;padding:10px 14px;border:0;border-radius:10px;background:#e3e3e8;font-size:16px;width:-webkit-calc(100% - 32px);width:calc(100% - 32px);-webkit-appearance:none}
+.pkg{position:relative;padding-left:74px;min-height:68px}
+.pkg img{position:absolute;left:14px;top:11px;width:46px;height:46px;border-radius:10px;background:#ddd}
+.pkg b{display:block;color:#1c1c1e;font-weight:600}
+.pkg span{display:block;color:#8e8e93;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer{margin:28px 16px 0;text-align:center;color:#8e8e93;font-size:13px;line-height:1.8}
+@media (min-width:700px){.group,.shots,.compat,h2,.footer{margin-left:auto;margin-right:auto;max-width:640px}.group,.compat{width:640px}.search{max-width:640px;margin-left:auto;margin-right:auto}}
+@media (prefers-color-scheme:dark){
+ body{background:#000;color:#f2f2f7}
+ .hero{background:#1c1c1e;border-color:#2c2c2e}
+ .hero .sub{color:#c7c7cc}
+ .group{background:#1c1c1e;border-color:#2c2c2e}
+ .row{border-color:#2c2c2e}
+ .pkg b{color:#f2f2f7}
+ .btn.alt{background:#2c2c2e;color:#0a84ff}
+ a,.row.link{color:#0a84ff}
+ .search{background:#1c1c1e;color:#f2f2f7}
+ .compat{background:#2c2c2e;color:#c7c7cc}.compat.ok{background:#12351d;color:#7ee09a}.compat.bad{background:#3b1816;color:#ff9a92}
+ .tag{background:#2c2c2e;color:#aeaeb2}.tag.warn{background:#3d2d0b;color:#ffc766}
+ h2{color:#8e8e93}
 }

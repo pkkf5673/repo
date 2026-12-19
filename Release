@@ -5,4 +5,17 @@ Version: 1.0
 Codename: ios
 Architectures: iphoneos-arm
 Components: main
-Description: Real cool DumbAss repo
+Description: Tweaks and fixes for old iOS devices
+Date: Sat, 19 Dec 2026 07:02:24 UTC
+MD5Sum:
+ 0d544dd1d0aca6e68a86548a2922e44f 28605 Packages
+ e8f8733f298aa9042b77b45e934e9c02 8878 Packages.gz
+ b45299ab5c7901a04a80dac5ad43246b 8365 Packages.bz2
+SHA1:
+ e799713a9e05524fed1c42e589ccaa4d01afb924 28605 Packages
+ 29d1f08a81fa6bc7b6d41caff72ff659c25d4520 8878 Packages.gz
+ c7fa0ffcccf92ee291568cd432e6bbf6993f0680 8365 Packages.bz2
+SHA256:
+ 12088e600e5129df1f80781d2bea277afe4e70488157819e4b021599ec3e832c 28605 Packages
+ 1f9d6f9471a329dda4bb4aa72fab16eec24f77a3b33167b61dc5961de3d631b1 8878 Packages.gz
+ 90f5699cb0edc88ee86a98db102aefb59617186afc8df2296bbd0338b45bfc51 8365 Packages.bz2
