@@ -1,0 +1,143 @@
+{
+  "repo": {
+    "name": "DumbAss repo",
+    "tagline": "Tweaks and fixes for old iOS devices",
+    "url": "https://pkkf5673.github.io/repo",
+    "github": "https://github.com/pkkf5673/repo",
+    "footer": [
+      {
+        "name": "Follow me on Twitter",
+        "url": "https://www.youtube.com/shorts/w2jNB1bAJM4"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/pkkf5673/repo"
+      }
+    ]
+  },
+  "packages": {
+    "com.gaq9.fuckofffairplay": {
+      "name": "FuckOffFairplay",
+      "short": "Bypasses the password prompt for encrypted apps (iOS 6-10)",
+      "long": [
+        "Bypasses the Apple ID password prompt for FairPlay-encrypted apps on iOS 6-10.",
+        "After install it restarts itunesstored so the tweak is applied right away."
+      ],
+      "changes": [
+        {
+          "version": "1.0",
+          "items": [
+            "Initial release"
+          ]
+        }
+      ]
+    },
+    "dev.memeguyonyt.tubereplacerplus": {
+      "short": "YouTube fix with sign-in support",
+      "long": [
+        "A fix for the classic YouTube app that brings back playback and sign-in. Icon by aidenlovesstuff, original author is preloading.",
+        "On iPhone OS 3 - iOS 4.x the on-device video converter (TubeRepair Local) needs ffmpeg (dev.spytaspund.ffmpeg). On iOS 5 and newer it is not used.",
+        "Conflicts with TubeRepair - remove it before installing."
+      ],
+      "links": [
+        {
+          "name": "Original depiction",
+          "url": "https://cydia.preloading.dev/depictions/tubereplacer/1.0/"
+        }
+      ]
+    },
+    "com.thomz.oof": {
+      "name": "Oof! keyboard",
+      "short": "Replaces the keyboard click sound with Oof!"
+    },
+    "com.thomz.keyboardrestore": {
+      "name": "Restore keyboard sound",
+      "short": "Brings back the default keyboard click sound (removes Oof!)"
+    },
+    "com.bruhdude.vinesslpinningdisabler": {
+      "name": "Vine SSL Pinning Disabler",
+      "short": "Disables SSL pinning in the Vine app so it can connect again"
+    },
+    "ai.akemi.appsyncunified": {
+      "short": "Install unsigned / fakesigned IPAs (Meridian .DS_Store fix)",
+      "long": [
+        "AppSync Unified allows you to install ad-hoc signed, fakesigned or unsigned IPA files.",
+        "This build is repacked without the stray .DS_Store file that made the original package fail on Meridian.",
+        "Two builds are available: iphoneos-arm for rootful jailbreaks (iOS 5 - 18.2, armv7/arm64) and iphoneos-arm64 for rootless jailbreaks (installs into /var/jb, e.g. Dopamine, palera1n rootless)."
+      ]
+    },
+    "com.piercingimpulse.verduraios": {
+      "short": "YouTube on older devices",
+      "long": [
+        "Tired of watching YouTube in Safari or Chrome on an older device? Download YouTube 10.11.11546, spoof the version in the plist and then get VerduraiOS.",
+        "See the author's GitHub page for the full guide."
+      ]
+    },
+    "ws.hbang.common": {
+      "short": "Support library required by many tweaks",
+      "long": [
+        "Cephei is a framework used by many tweaks for their settings and preferences. Install it if a tweak asks for it."
+      ]
+    },
+    "com.rpetrich.rocketbootstrap": {
+      "short": "Lets tweaks talk to sandboxed processes",
+      "long": [
+        "A support library that allows tweaks to communicate with sandboxed processes. Required by several other packages."
+      ]
+    },
+    "com.rpetrich.retinapad": {
+      "short": "Retina display for iPhone apps on iPad"
+    },
+    "in.net.mario.tweak.fixappadmin": {
+      "name": "App Admin fix",
+      "short": "Fix for App Admin on iOS 12.2 - 13.7 (not servers)"
+    },
+    "com.ifilipis.fckzck": {
+      "name": "FckZck (WhatsApp fix)",
+      "short": "Fixes WhatsApp on iOS 12",
+      "long": [
+        "Fix for WhatsApp on iOS 12. You need a second device - follow the tutorial and skip to step 4 if you want."
+      ],
+      "links": [
+        {
+          "name": "Tutorial on r/LegacyJailbreak",
+          "url": "https://reddit.com/r/LegacyJailbreak/s/Z3MtgCS34L"
+        }
+      ]
+    },
+    "com.unlimapps.uaupdatetools": {
+      "short": "Downgrade apps to older versions",
+      "long": [
+        "Downgrade apps to older versions. Two builds are available: r102 (latest) and r101 - use r101 if you have problems with r102 (Modify > Version in Cydia)."
+      ]
+    },
+    "com.cokepokes.appstoreplusplus": {
+      "short": "Downgrade apps to older versions (iOS 11+)"
+    },
+    "kloader": {
+      "short": "Support tool (required by kDFUApp)"
+    },
+    "libcrippy-1.0.0": {
+      "short": "Support library (required by kDFUApp)"
+    },
+    "libpartialzip-1.0.0": {
+      "short": "Support library (required by kDFUApp)"
+    },
+    "com.clutch.modded": {
+      "name": "Clutch",
+      "short": "Clutch 2.0.5 (modified build), armv7 + arm64",
+      "long": [
+        "Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.",
+        "Installs to /usr/bin/Clutch-2.0.5 with a /usr/bin/Clutch symlink. Conflicts with the original com.KJCracks.Clutch - remove it first."
+      ],
+      "changes": [
+        {
+          "version": "2.0.5",
+          "items": [
+            "Modified 2.0.5 build"
+          ]
+        }
+      ]
+    }
+  }
+}
