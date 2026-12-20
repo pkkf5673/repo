@@ -122,6 +122,22 @@
     },
     "libpartialzip-1.0.0": {
       "short": "Support library (required by kDFUApp)"
+    },
+    "com.clutch.modded": {
+      "name": "Clutch",
+      "short": "Clutch 2.0.5 (modified build), armv7 + arm64",
+      "long": [
+        "Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.",
+        "Installs to /usr/bin/Clutch-2.0.5 with a /usr/bin/Clutch symlink. Conflicts with the original com.KJCracks.Clutch - remove it first."
+      ],
+      "changes": [
+        {
+          "version": "2.0.5",
+          "items": [
+            "Modified 2.0.5 build"
+          ]
+        }
+      ]
     }
   }
 }

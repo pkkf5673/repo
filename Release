@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm
 Components: main
 Description: Tweaks and fixes for old iOS devices
-Date: Sun, 20 Dec 2026 12:44:28 UTC
+Date: Sun, 20 Dec 2026 13:00:41 UTC
 MD5Sum:
- 221aef667ebeb16ddec07a96586f14a6 28798 Packages
- 4aed36e07eef7af6cd2482da249cef38 8957 Packages.gz
- 2a8ee252c02d06252e76e3e22b18851e 8441 Packages.bz2
+ c748546b4415b6de774e723071e29a8f 29674 Packages
+ 06b2ff7410601d5958a0f730a8874fc0 9266 Packages.gz
+ 518be5afa54cdcfe5dddc1e84242c6aa 8695 Packages.bz2
 SHA1:
- 79f0e79aacd037429f80c8732fcb364eb5253e75 28798 Packages
- d7342de2540f456e962a4b74c2dfb794d8b78b56 8957 Packages.gz
- 00058d2a188077abdea7477ce3af106aa17bf6d8 8441 Packages.bz2
+ e37a3879faa4b4025633b1fdb0e701c5a26e1cb1 29674 Packages
+ 47cd34887e3eb7924d438c310ff8b4b06ddd2fed 9266 Packages.gz
+ 97fb9103f9858d66bb8785a9a00f60603b0fcabd 8695 Packages.bz2
 SHA256:
- b3f039d303fed369a71ff64e5df3ef3f86e82b4170f54a02563ccb736ed36820 28798 Packages
- a76583367a0e96f6b1b562a97192ef1066317e99e55688c9c6036a183f2dc15b 8957 Packages.gz
- c8e07c8cbd08c1097671fa0aaf5a48aeaf657e4e9b6eb87f1924d350c2c1b6b1 8441 Packages.bz2
+ fb82aead17ff6586d2731d496f5908b6f0a23fa34eaec3dc11a751d74b728165 29674 Packages
+ 07e1d71cbdc65090fc408c2db82c5dd810792c22c8c76c4d555a83d33a77fd41 9266 Packages.gz
+ 9a6c79f2ab6d75b9f36e75fae69481b2f01f4336a142504b758982d43092cf5d 8695 Packages.bz2
