@@ -6,7 +6,7 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Tweaks and fixes for old iOS devices (rootless)
-Date: Sun, 20 Dec 2026 13:00:41 UTC
+Date: Sun, 20 Dec 2026 13:14:49 UTC
 MD5Sum:
  6c917dcec5d94544b85d230360dbad68 2065 Packages
  a7405c54cab5595545927cc529aa6bf1 1000 Packages.gz
