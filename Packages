@@ -177,7 +177,7 @@ Filename: debs/com.bruhdude.vinesslpinningdisabler_2.0-1-debug_iphoneos-arm.deb
 
 Package: com.clutch.modded
 Name: Clutch 2.0.5
-Version: 2.0.5-1
+Version: 2.0.5
 Architecture: iphoneos-arm
 Maintainer: user
 Author: Kim Jong Cracks
@@ -186,14 +186,14 @@ Conflicts: com.KJCracks.Clutch
 Replaces: com.KJCracks.Clutch
 Description: Clutch 2.0.5 (modified build), armv7 + arm64
  Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.
- Installs to /usr/bin/Clutch-2.0.5 with a /usr/bin/Clutch symlink. Conflicts with the original com.KJCracks.Clutch - remove it first.
+ Installs to /usr/bin/Clutch-2.0.5 with /usr/bin/Clutch and /usr/bin/clutch symlinks. Conflicts with the original com.KJCracks.Clutch - remove it first.
 Depiction: https://pkkf5673.github.io/repo/depictions/com.clutch.modded/
 Icon: https://pkkf5673.github.io/repo/icons/com.clutch.modded.png
-Size: 174232
-MD5sum: 7154a0b49a63cc9e0e7f67160be33bea
-SHA1: 3654d09e0cf46dd66e2ece3795f0ce73861e3d95
-SHA256: 618e05d1c4f2179e353f57bd196bbee21b0945b76b3db86970faa23f396fc96f
-Filename: debs/com.clutch.modded_2.0.5-1_iphoneos-arm.deb
+Size: 174386
+MD5sum: ce1f45b99a252855656be9acac5c457b
+SHA1: 169cb8f30c4037f4531cc9489801873ab2cff2ad
+SHA256: f471b594b0fc8822e5ba8bc2ef8baac31d0b209c50d77d2850cdb0880cfde766
+Filename: debs/com.clutch.modded_2.0.5_iphoneos-arm.deb
 
 Package: com.cokepokes.appstoreplusplus
 Name: AppStore++
