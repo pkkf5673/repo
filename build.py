@@ -324,10 +324,10 @@ def build_packages(items):
     return raw
 
 
-def build_release(raw):
+def build_release(raw, archs=("iphoneos-arm",)):
     files = ["Packages", "Packages.gz", "Packages.bz2"]
     out = ["Origin: %s" % REPO["name"], "Label: %s" % REPO["name"], "Suite: stable", "Version: 1.0",
-           "Codename: ios", "Architectures: iphoneos-arm", "Components: main",
+           "Codename: ios", "Architectures: " + " ".join(archs), "Components: main",
            "Description: %s" % REPO["tagline"], "Date: " + time.strftime("%a, %d %b %Y %H:%M:%S UTC", time.gmtime())]
     for title, fn in (("MD5Sum", hashlib.md5), ("SHA1", hashlib.sha1), ("SHA256", hashlib.sha256)):
         out.append(title + ":")
@@ -423,16 +423,29 @@ def build_depiction(pid, versions, known_names):
 
     info = [("Package", pid), ("Version", c["Version"]), ("Section", c.get("Section", "")),
             ("Size", human(it["size"])), ("Author", author)]
-    if len(versions) > 1:
-        info.append(("Also available", ", ".join(v["ctl"]["Version"] for v in versions[1:])))
+    same = [v for v in versions if v["ctl"]["Version"] == c["Version"]]
+    others = []
+    for v in versions:
+        if v["ctl"]["Version"] != c["Version"] and v["ctl"]["Version"] not in others:
+            others.append(v["ctl"]["Version"])
+    if len(same) > 1:
+        info.append(("Architectures", ", ".join(v["ctl"].get("Architecture", "iphoneos-arm") for v in same)))
+    if others:
+        info.append(("Also available", ", ".join(others)))
     o.append('<h2>Information</h2><div class="group">%s</div>' %
              "".join('<div class="row kv"><span>%s</span><b>%s</b></div>' % (k, esc(v)) for k, v in info if v))
 
     links = list(meta.get("links", []))
     if c.get("Depiction") and "cydia.preloading" not in c["Depiction"] and not links:
         links.append({"name": "Original depiction", "url": c["Depiction"]})
-    o.append('<h2>Download</h2><div class="group"><a class="row link" href="../../debs/%s">Download .deb (%s)</a></div>' %
-             (esc(it["file"]), human(it["size"])))
+    dl = []
+    for v in same:
+        label = ""
+        if len(same) > 1:
+            a = v["ctl"].get("Architecture", "iphoneos-arm")
+            label = " &ndash; " + ("rootless (iphoneos-arm64, /var/jb)" if a == "iphoneos-arm64" else "rootful (iphoneos-arm)")
+        dl.append('<a class="row link" href="../../debs/%s">Download .deb%s (%s)</a>' % (esc(v["file"]), label, human(v["size"])))
+    o.append('<h2>Download</h2><div class="group">%s</div>' % "".join(dl))
     if links:
         o.append('<h2>Links</h2><div class="group">%s</div>' %
                  "".join('<a class="row link" href="%s">%s</a>' % (esc(l["url"]), esc(l["name"])) for l in links))
@@ -481,6 +494,7 @@ def main():
     for it in sorted(items, key=lambda i: i["ctl"]["Package"]):
         groups.setdefault(it["ctl"]["Package"], []).append(it)
     for vs in groups.values():
+        vs.sort(key=lambda i: i["ctl"].get("Architecture", "") != "iphoneos-arm")
         vs.sort(key=lambda i: Key(i["ctl"]["Version"]), reverse=True)
 
     # icons
@@ -498,7 +512,8 @@ def main():
                 print("!! Pillow missing, no icon for", pid)
 
     raw = build_packages(items)
-    build_release(raw)
+    archs = sorted({it["ctl"].get("Architecture", "iphoneos-arm") for it in items}, key=lambda a: (a != "iphoneos-arm", a))
+    build_release(raw, archs)
 
     # depictions: wipe generated pages, keep shared assets
     for d in os.listdir(DEPS):

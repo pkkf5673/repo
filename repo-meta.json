@@ -5,8 +5,14 @@
     "url": "https://pkkf5673.github.io/repo",
     "github": "https://github.com/pkkf5673/repo",
     "footer": [
-      {"name": "Follow me on Twitter", "url": "https://www.youtube.com/shorts/w2jNB1bAJM4"},
-      {"name": "GitHub", "url": "https://github.com/pkkf5673/repo"}
+      {
+        "name": "Follow me on Twitter",
+        "url": "https://www.youtube.com/shorts/w2jNB1bAJM4"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/pkkf5673/repo"
+      }
     ]
   },
   "packages": {
@@ -17,7 +23,14 @@
         "Bypasses the Apple ID password prompt for FairPlay-encrypted apps on iOS 6-10.",
         "After install it restarts itunesstored so the tweak is applied right away."
       ],
-      "changes": [{"version": "1.0", "items": ["Initial release"]}]
+      "changes": [
+        {
+          "version": "1.0",
+          "items": [
+            "Initial release"
+          ]
+        }
+      ]
     },
     "dev.memeguyonyt.tubereplacerplus": {
       "short": "YouTube fix with sign-in support",
@@ -26,7 +39,12 @@
         "On iPhone OS 3 - iOS 4.x the on-device video converter (TubeRepair Local) needs ffmpeg (dev.spytaspund.ffmpeg). On iOS 5 and newer it is not used.",
         "Conflicts with TubeRepair - remove it before installing."
       ],
-      "links": [{"name": "Original depiction", "url": "https://cydia.preloading.dev/depictions/tubereplacer/1.0/"}]
+      "links": [
+        {
+          "name": "Original depiction",
+          "url": "https://cydia.preloading.dev/depictions/tubereplacer/1.0/"
+        }
+      ]
     },
     "com.thomz.oof": {
       "name": "Oof! keyboard",
@@ -44,7 +62,8 @@
       "short": "Install unsigned / fakesigned IPAs (Meridian .DS_Store fix)",
       "long": [
         "AppSync Unified allows you to install ad-hoc signed, fakesigned or unsigned IPA files.",
-        "This build is repacked without the stray .DS_Store file that made the original package fail on Meridian."
+        "This build is repacked without the stray .DS_Store file that made the original package fail on Meridian.",
+        "Two builds are available: iphoneos-arm for rootful jailbreaks (iOS 5 - 18.2, armv7/arm64) and iphoneos-arm64 for rootless jailbreaks (installs into /var/jb, e.g. Dopamine, palera1n rootless)."
       ]
     },
     "com.piercingimpulse.verduraios": {
@@ -56,11 +75,15 @@
     },
     "ws.hbang.common": {
       "short": "Support library required by many tweaks",
-      "long": ["Cephei is a framework used by many tweaks for their settings and preferences. Install it if a tweak asks for it."]
+      "long": [
+        "Cephei is a framework used by many tweaks for their settings and preferences. Install it if a tweak asks for it."
+      ]
     },
     "com.rpetrich.rocketbootstrap": {
       "short": "Lets tweaks talk to sandboxed processes",
-      "long": ["A support library that allows tweaks to communicate with sandboxed processes. Required by several other packages."]
+      "long": [
+        "A support library that allows tweaks to communicate with sandboxed processes. Required by several other packages."
+      ]
     },
     "com.rpetrich.retinapad": {
       "short": "Retina display for iPhone apps on iPad"
@@ -75,7 +98,12 @@
       "long": [
         "Fix for WhatsApp on iOS 12. You need a second device - follow the tutorial and skip to step 4 if you want."
       ],
-      "links": [{"name": "Tutorial on r/LegacyJailbreak", "url": "https://reddit.com/r/LegacyJailbreak/s/Z3MtgCS34L"}]
+      "links": [
+        {
+          "name": "Tutorial on r/LegacyJailbreak",
+          "url": "https://reddit.com/r/LegacyJailbreak/s/Z3MtgCS34L"
+        }
+      ]
     },
     "com.unlimapps.uaupdatetools": {
       "short": "Downgrade apps to older versions",
