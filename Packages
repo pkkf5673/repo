@@ -23,31 +23,6 @@ SHA1: c48af9a91558137e1b3826d267e61ed87b4f8cfa
 SHA256: 9ef24cd1527a7dba7157f01f8061df2a1bd76730afe6647db7ae5439454cfad3
 Filename: debs/ai.akemi.appsyncunified_116.0_iphoneos-arm.deb
 
-Conflicts: us.hackulo.appsync50, us.hackulo.appsync50plus, com.hackyouriphone.appsync7, com.teiron.ppsync, appsync50plus2.25pp, com.linusyang.appsync, com.sull.appsyncunified, com.sull.appsyncunifiedbeta, com.xsellize.appsync50, com.xsellize.appsync50plus, appsync50plus.178, appsync50plus2.178, cydia.net.angelxwind.appsyncunified, com.ifucker.appsync, com.sexyphonetech.appsyncunified, appsyncunifiedofficial, org.digbick.asufixed, cn.mingmei.asu623517234615234813, technology.goated.appsync, technology.goated.appsyncunified, vaginalfisting.appsynctool, science.xnu.substitute, akemi.appsink, akemi.appsyncunifed, akemi.appsyncunifed2, akemi.appsyncunifedpatched, appsyncpatched, appsyncrootless, weaponized.autism.technology.appsyncunified, ellekit (< 1.1)
-Depends: firmware (>= 5.0), mobilesubstrate (>= 0.9.5100), firmware (<= 18.2)
-Maintainer: Karen/あけみ <karen@akemi.ai>
-Provides: appsync, net.angelxwind.appsyncunified
-Replaces: us.hackulo.appsync50, net.angelxwind.appsyncunified
-Package: ai.akemi.appsyncunified
-Name: AppSync Unified
-Section: Tweaks
-Author: Karen/あけみ, Linus Yang <karen@akemi.ai>
-Architecture: iphoneos-arm64
-Version: 116.0
-Description: Install unsigned / fakesigned IPAs (Meridian .DS_Store fix)
- AppSync Unified allows you to install ad-hoc signed, fakesigned or unsigned IPA files.
- This build is repacked without the stray .DS_Store file that made the original package fail on Meridian.
- Two builds are available: iphoneos-arm for rootful jailbreaks (iOS 5 - 18.2, armv7/arm64) and iphoneos-arm64 for rootless jailbreaks (installs into /var/jb, e.g. Dopamine, palera1n rootless).
-Homepage: https://cydia.akemi.ai/
-Depiction: https://pkkf5673.github.io/repo/depictions/ai.akemi.appsyncunified/
-Icon: https://pkkf5673.github.io/repo/icons/ai.akemi.appsyncunified.png
-Installed-Size: 668
-Size: 49472
-MD5sum: d6a31911e878b83e47c6525fa29ecef1
-SHA1: d00d2667c0d5421dddfc70a2734f1d63b972a535
-SHA256: 2bdaac72a6d1b006309b7dd28f51b1e3d351d3d8758fc9f08ca670f1d71eb382
-Filename: debs/ai.akemi.appsyncunified_116.0_iphoneos-arm64.deb
-
 Package: bag.skyglow.bluetweety
 Name: BlueTweety
 Maintainer: Requis, bag.xml

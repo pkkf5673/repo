@@ -1,0 +1,21 @@
+Origin: DumbAss repo
+Label: DumbAss repo
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64
+Components: main
+Description: Tweaks and fixes for old iOS devices (rootless)
+Date: Sun, 20 Dec 2026 12:44:28 UTC
+MD5Sum:
+ 6c917dcec5d94544b85d230360dbad68 2065 Packages
+ a7405c54cab5595545927cc529aa6bf1 1000 Packages.gz
+ d050298438921c20d0ac6cbefe63df5b 1109 Packages.bz2
+SHA1:
+ 281fd4decc5c205aef04678d1e8d24e53b6a2d7c 2065 Packages
+ b78d17d09b73c731a46d280ba46aad165b67e995 1000 Packages.gz
+ 5614e5934c55b2fc42e7701f11944266b77bdca3 1109 Packages.bz2
+SHA256:
+ 01d8607c39c33d27a41bd93a30bdcb29311c727af9613e458e1cc756252bb0bb 2065 Packages
+ 059eb1f1d998e0efce741ec3c885ce34c6a418787aae1b283e86d61c5154eb18 1000 Packages.gz
+ de9a14a3ddd2ccfcf070f43ebd363438deda5f0a161860b5f96458d7966ba25f 1109 Packages.bz2

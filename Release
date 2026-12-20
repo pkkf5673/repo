@@ -3,19 +3,19 @@ Label: DumbAss repo
 Suite: stable
 Version: 1.0
 Codename: ios
-Architectures: iphoneos-arm iphoneos-arm64
+Architectures: iphoneos-arm
 Components: main
 Description: Tweaks and fixes for old iOS devices
-Date: Sun, 20 Dec 2026 12:34:42 UTC
+Date: Sun, 20 Dec 2026 12:44:28 UTC
 MD5Sum:
- 287c020840590c7956c8bd2cb53fe281 30864 Packages
- 0f6d535606dac135b57b1eae4a7acdf6 9091 Packages.gz
- 5fc5e7f8030fc64d0d3bf37b097d80c7 8723 Packages.bz2
+ 221aef667ebeb16ddec07a96586f14a6 28798 Packages
+ 4aed36e07eef7af6cd2482da249cef38 8957 Packages.gz
+ 2a8ee252c02d06252e76e3e22b18851e 8441 Packages.bz2
 SHA1:
- 88e2eac93433861c5521a8ce89ba75595f162780 30864 Packages
- 2abd53db205dccac7bd22b58a83dff73fa0f593e 9091 Packages.gz
- c3cb2623c758b5b29379d91f8832dcf70ebdea6f 8723 Packages.bz2
+ 79f0e79aacd037429f80c8732fcb364eb5253e75 28798 Packages
+ d7342de2540f456e962a4b74c2dfb794d8b78b56 8957 Packages.gz
+ 00058d2a188077abdea7477ce3af106aa17bf6d8 8441 Packages.bz2
 SHA256:
- ede272304ac00428415553571a4638ee8dded10d19b4d7e46e57cbc169de3564 30864 Packages
- 003cca913a1a800c2d4aac1adfd28e786e9a6330fc84294a88562b04a43ee94d 9091 Packages.gz
- da144ffb0454c527a70a129c1a5e59c359eda59ae52861baff1ca1936e374979 8723 Packages.bz2
+ b3f039d303fed369a71ff64e5df3ef3f86e82b4170f54a02563ccb736ed36820 28798 Packages
+ a76583367a0e96f6b1b562a97192ef1066317e99e55688c9c6036a183f2dc15b 8957 Packages.gz
+ c8e07c8cbd08c1097671fa0aaf5a48aeaf657e4e9b6eb87f1924d350c2c1b6b1 8441 Packages.bz2

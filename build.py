@@ -128,6 +128,8 @@ class Key(object):
     def __lt__(self, o): return vercmp(self.v, o.v) < 0
 
 
+RLINK = {}
+
 # ------------------------------------------------------------------ helpers
 def clean_filename(pkg, ver, arch):
     ver = re.sub(r"[^A-Za-z0-9.]+", "-", ver).strip("-")
@@ -237,7 +239,7 @@ def make_icon(pkg, name, dest):
 
 
 # ------------------------------------------------------------------ scanning
-def scan():
+def scan(DEBS=DEBS):
     entries = []
     for fn in sorted(os.listdir(DEBS)):
         if not fn.endswith(".deb"):
@@ -279,7 +281,7 @@ DROP = {"Depiction", "Icon", "Filename", "Size", "MD5sum", "SHA1", "SHA256", "De
         "Homepage", "Installed-Size"}
 
 
-def build_packages(items):
+def build_packages(items, out=ROOT):
     stanzas = []
     for it in items:
         c, pid = it["ctl"], it["ctl"]["Package"]
@@ -314,27 +316,27 @@ def build_packages(items):
         stanzas.append("\n".join(lines))
     text = "\n\n".join(stanzas) + "\n"
     raw = text.encode("utf-8")
-    open(os.path.join(ROOT, "Packages"), "wb").write(raw)
-    with open(os.path.join(ROOT, "Packages.bz2"), "wb") as f:
+    open(os.path.join(out, "Packages"), "wb").write(raw)
+    with open(os.path.join(out, "Packages.bz2"), "wb") as f:
         f.write(bz2.compress(raw, 9))
-    with open(os.path.join(ROOT, "Packages.gz"), "wb") as f:
+    with open(os.path.join(out, "Packages.gz"), "wb") as f:
         gz = gzip.GzipFile(fileobj=f, mode="wb", compresslevel=9, mtime=0)
         gz.write(raw)
         gz.close()
     return raw
 
 
-def build_release(raw, archs=("iphoneos-arm",)):
+def build_release(raw, archs=("iphoneos-arm",), outdir=ROOT, desc=None):
     files = ["Packages", "Packages.gz", "Packages.bz2"]
     out = ["Origin: %s" % REPO["name"], "Label: %s" % REPO["name"], "Suite: stable", "Version: 1.0",
            "Codename: ios", "Architectures: " + " ".join(archs), "Components: main",
-           "Description: %s" % REPO["tagline"], "Date: " + time.strftime("%a, %d %b %Y %H:%M:%S UTC", time.gmtime())]
+           "Description: %s" % (desc or REPO["tagline"]), "Date: " + time.strftime("%a, %d %b %Y %H:%M:%S UTC", time.gmtime())]
     for title, fn in (("MD5Sum", hashlib.md5), ("SHA1", hashlib.sha1), ("SHA256", hashlib.sha256)):
         out.append(title + ":")
         for f in files:
-            b = open(os.path.join(ROOT, f), "rb").read()
+            b = open(os.path.join(outdir, f), "rb").read()
             out.append(" %s %d %s" % (fn(b).hexdigest(), len(b), f))
-    open(os.path.join(ROOT, "Release"), "w").write("\n".join(out) + "\n")
+    open(os.path.join(outdir, "Release"), "w").write("\n".join(out) + "\n")
 
 
 # --------------------------------------------------------------- html parts
@@ -445,6 +447,9 @@ def build_depiction(pid, versions, known_names):
             a = v["ctl"].get("Architecture", "iphoneos-arm")
             label = " &ndash; " + ("rootless (iphoneos-arm64, /var/jb)" if a == "iphoneos-arm64" else "rootful (iphoneos-arm)")
         dl.append('<a class="row link" href="../../debs/%s">Download .deb%s (%s)</a>' % (esc(v["file"]), label, human(v["size"])))
+    rl = RLINK.get(pid)
+    if rl:
+        dl.append('<a class="row link" href="../../rootless/debs/%s">Download .deb &ndash; rootless (iphoneos-arm64, /var/jb) (%s)</a>' % (esc(rl["file"]), human(rl["size"])))
     o.append('<h2>Download</h2><div class="group">%s</div>' % "".join(dl))
     if links:
         o.append('<h2>Links</h2><div class="group">%s</div>' %
@@ -481,8 +486,9 @@ def build_index(groups, names):
              'pages and shows a cydia.saurik.com error.</p>'
              '<p><a class="btn small" href="https://cacerts.digicert.com/DigiCertGlobalRootG2.crt.pem">Cert</a> '
              '<a class="btn small alt" href="https://tlsroot.litten.ca">All certs</a></p></div>'
+             '<div class="row text"><b>Rootless (Dopamine, palera1n rootless)</b><p>Separate source for Sileo / Zebra: <code>%s/rootless/</code></p></div>'
              '<div class="row text"><b>.deb files</b><p>Need the files? They are all in the repo.</p>'
-             '<p><a class="btn small" href="%s/tree/gh-pages/debs">Download</a></p></div></div>' % esc(REPO["github"]))
+             '<p><a class="btn small" href="%s/tree/gh-pages/debs">Download</a></p></div></div>' % (BASE, esc(REPO["github"])))
     o.append(footer_html("./") + '<script src="depictions/search.js"></script></body></html>')
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write("\n".join(o))
 
@@ -512,8 +518,16 @@ def main():
                 print("!! Pillow missing, no icon for", pid)
 
     raw = build_packages(items)
-    archs = sorted({it["ctl"].get("Architecture", "iphoneos-arm") for it in items}, key=lambda a: (a != "iphoneos-arm", a))
-    build_release(raw, archs)
+    build_release(raw, ("iphoneos-arm",))
+
+    # rootless: отдельный подрепозиторий <url>/rootless/ (для Sileo / Zebra), Cydia на старых iOS его не видит
+    RL = os.path.join(ROOT, "rootless")
+    rl_items = scan(os.path.join(RL, "debs")) if os.path.isdir(os.path.join(RL, "debs")) else []
+    if rl_items:
+        rl_raw = build_packages(rl_items, RL)
+        build_release(rl_raw, ("iphoneos-arm64",), RL, REPO["tagline"] + " (rootless)")
+    for it in rl_items:
+        RLINK[it["ctl"]["Package"]] = it
 
     # depictions: wipe generated pages, keep shared assets
     for d in os.listdir(DEPS):
