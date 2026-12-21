@@ -124,13 +124,20 @@
       "short": "Support library (required by kDFUApp)"
     },
     "com.clutch.modded": {
-      "name": "Clutch 2.0.5",
-      "short": "Clutch 2.0.5 (modified build), armv7 + arm64",
+      "name": "Clutch 2.0.6",
+      "short": "Clutch 2.0.6 (modified build), armv7 + arm64",
       "long": [
         "Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.",
-        "Installs to /usr/bin/Clutch-2.0.5 with /usr/bin/Clutch and /usr/bin/clutch symlinks. Conflicts with the original com.KJCracks.Clutch - remove it first."
+        "Installs to /usr/bin/Clutch-<version> with /usr/bin/Clutch and /usr/bin/clutch symlinks. Conflicts with the original com.KJCracks.Clutch - remove it first."
       ],
       "changes": [
+        {
+          "version": "2.0.6",
+          "items": [
+            "Added the -d -a parameter to dump all installed apps at once",
+            "Fixed dumping of old apps (e.g. built for iOS 4.3) on 64-bit devices"
+          ]
+        },
         {
           "version": "2.0.5",
           "items": [
