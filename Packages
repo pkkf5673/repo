@@ -176,7 +176,7 @@ SHA256: 79d75d5b57f4cf120fadcfa89ff1ea723b80743590f96b485150daa0d3b15477
 Filename: debs/com.bruhdude.vinesslpinningdisabler_2.0-1-debug_iphoneos-arm.deb
 
 Package: com.clutch.modded
-Name: Clutch 2.0.6
+Name: Clutch 2.0.6R2
 Version: 2.0.5
 Architecture: iphoneos-arm
 Maintainer: user
@@ -184,7 +184,7 @@ Author: Kim Jong Cracks
 Section: Terminal Support
 Conflicts: com.KJCracks.Clutch
 Replaces: com.KJCracks.Clutch
-Description: Clutch 2.0.6 (modified build), armv7 + arm64
+Description: Clutch 2.0.6R2 (modified build), armv7 + arm64
  Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.
  Installs to /usr/bin/Clutch-<version> with /usr/bin/Clutch and /usr/bin/clutch symlinks. Conflicts with the original com.KJCracks.Clutch - remove it first.
 Depiction: https://pkkf5673.github.io/repo/depictions/com.clutch.modded/
@@ -196,7 +196,27 @@ SHA256: f471b594b0fc8822e5ba8bc2ef8baac31d0b209c50d77d2850cdb0880cfde766
 Filename: debs/com.clutch.modded_2.0.5_iphoneos-arm.deb
 
 Package: com.clutch.modded
-Name: Clutch 2.0.6
+Name: Clutch 2.0.6R2
+Version: 2.0.6R2
+Architecture: iphoneos-arm
+Maintainer: user
+Author: Kim Jong Cracks
+Section: Terminal Support
+Conflicts: com.KJCracks.Clutch
+Replaces: com.KJCracks.Clutch
+Description: Clutch 2.0.6R2 (modified build), armv7 + arm64
+ Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.
+ Installs to /usr/bin/Clutch-<version> with /usr/bin/Clutch and /usr/bin/clutch symlinks. Conflicts with the original com.KJCracks.Clutch - remove it first.
+Depiction: https://pkkf5673.github.io/repo/depictions/com.clutch.modded/
+Icon: https://pkkf5673.github.io/repo/icons/com.clutch.modded.png
+Size: 188226
+MD5sum: 6afa54b23b47238deccdece866108aa4
+SHA1: 5ca5658fd0e4f75551a35aab848d2fd3196b5151
+SHA256: cf0ff58bba22fbc4ec0749e82a4774858631bfd1f0c9eeb8566b2d02d5a89d07
+Filename: debs/com.clutch.modded_2.0.6R2_iphoneos-arm.deb
+
+Package: com.clutch.modded
+Name: Clutch 2.0.6R2
 Version: 2.0.6
 Architecture: iphoneos-arm
 Maintainer: user
@@ -204,7 +224,7 @@ Author: Kim Jong Cracks
 Section: Terminal Support
 Conflicts: com.KJCracks.Clutch
 Replaces: com.KJCracks.Clutch
-Description: Clutch 2.0.6 (modified build), armv7 + arm64
+Description: Clutch 2.0.6R2 (modified build), armv7 + arm64
  Command line utility for decrypting and dumping apps installed on the device. Fat binary for armv7 and arm64.
  Installs to /usr/bin/Clutch-<version> with /usr/bin/Clutch and /usr/bin/clutch symlinks. Conflicts with the original com.KJCracks.Clutch - remove it first.
 Depiction: https://pkkf5673.github.io/repo/depictions/com.clutch.modded/
